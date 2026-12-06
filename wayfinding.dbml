@@ -1,0 +1,47 @@
+Table riders {
+  rider_id int [pk, not null]
+  full_name varchar(100) [not null]
+  email varchar(150) [not null, unique]
+}
+
+Table routes {
+  route_id int [pk, not null]
+  route_code varchar(15) [not null]
+  transit_mode varchar(10) [not null]
+  route_name varchar(100) [not null]
+
+  indexes {
+    (transit_mode, route_code) [unique]
+  }
+}
+
+Table saved_routes {
+  rider_id int [not null, ref: > riders.rider_id]
+  route_id int [not null, ref: > routes.route_id]
+
+  indexes {
+    (rider_id, route_id) [pk]
+  }
+}
+
+Table commute_reminders {
+  reminder_id int [pk, not null]
+  rider_id int [not null]
+  route_id int [not null]
+  weekday_number int [not null, note: 'Monday = 1, Sunday = 7']
+  reminder_time time [not null, note: 'New York local time']
+
+  indexes {
+    (rider_id, route_id, weekday_number, reminder_time) [unique]
+  }
+}
+
+Table service_alerts {
+  alert_id int [pk, not null]
+  route_id int [not null, ref: > routes.route_id]
+  alert_message varchar(250) [not null]
+  starts_at timestamp [not null]
+  ends_at timestamp
+}
+
+Ref: commute_reminders.(rider_id, route_id) > saved_routes.(rider_id, route_id)
