@@ -2,6 +2,7 @@
 
 **MAC 250 · Custom Application Database Architecture**  
 **Shreeya Rawal**
+**Live Demo:** [Run Way Finding in DB Fiddle](https://www.db-fiddle.com/f/go1Y9mfRHkFfYb6BQWpch2/1)
 
 Way Finding is a MySQL database project for a New York City transit app. It models three commuter needs: saving subway and bus routes, scheduling weekly commute reminders, and identifying service alerts that affect saved routes. The included SQL script demonstrates these features with fictional riders and service alerts.
 
