@@ -41,7 +41,7 @@ CREATE TABLE commute_reminders (
 CREATE TABLE service_alerts (
     alert_id INT NOT NULL PRIMARY KEY,
     route_id INT NOT NULL,
-    alert_message VARCHAR(200) NOT NULL,
+    alert_message VARCHAR(250) NOT NULL,
     starts_at TIMESTAMP NOT NULL,
     ends_at TIMESTAMP NULL DEFAULT NULL,
     FOREIGN KEY (route_id) REFERENCES routes (route_id),
